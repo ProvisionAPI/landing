@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProvisionAPI™ — Deploy Servers in Seconds Before Your Competition Even Logs In</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.iife.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .gradient-bg {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #475569);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        .pricing-card {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .pricing-card:hover {
+            border-color: #3b82f6;
+            transform: scale(1.02);
+        }
+        .pricing-card.featured {
+            border-color: #f59e0b;
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-card.featured::before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #f59e0b;
+            color: #1e293b;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-slate-900/95 backdrop-blur-xl border-b border-slate-700/50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <i data-feather="zap" class="w-4 h-4 text-white"></i>
+                    </div>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                        ProvisionAPI™
+                    </span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-slate-300 hover:text-blue-400 transition-all duration-300 hover:scale-105">Features</a>
+                    <a href="#pricing" class="text-slate-300 hover:text-blue-400 transition-all duration-300 hover:scale-105">Pricing</a>
+                    <a href="#testimonials" class="text-slate-300 hover:text-blue-400 transition-all duration-300 hover:scale-105">Testimonials</a>
+                    <a href="#audiences" class="text-slate-300 hover:text-blue-400 transition-all duration-300 hover:scale-105">Solutions</a>
+                    <button class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-6 py-2.5 rounded-lg transition-all duration-300 hover:shadow-2xl hover:scale-105">
+                        Get Started
+                    </button>
+                </div>
+                <button class="md:hidden p-2 rounded-lg hover:bg-slate-800 transition-all" id="mobile-menu">
+                    <i data-feather="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900/80 via-slate-900/60 to-slate-900/80"></div>
+        <!-- Floating particles -->
+        <div class="absolute inset-0">
+            <div class="absolute top-20 left-20 w-2 h-2 bg-blue-400 rounded-full animate-pulse" style="animation-delay: 0s"></div>
+            <div class="absolute top-40 right-40 w-3 h-3 bg-purple-400 rounded-full animate-pulse" style="animation-delay: 1s"></div>
+            <div class="absolute bottom-60 left-1/4 w-2 h-2 bg-cyan-400 rounded-full animate-pulse" style="animation-delay: 2s"></div>
+            <div class="absolute bottom-40 right-1/3 w-3 h-3 bg-blue-400 rounded-full animate-pulse" style="animation-delay: 3s"></div>
+        </div>
+        
+        <!-- FOMO Banner -->
+        <div class="absolute top-0 left-0 right-0 bg-gradient-to-r from-orange-500 via-orange-600 to-red-500 text-white py-3 z-20 shadow-xl">
+            <div class="container mx-auto px-6">
+                <div class="flex items-center justify-center space-4">
+                    <div class="animate-pulse">⚡</div>
+                    <span class="text-sm font-semibold tracking-wide">
+                        Limited Time: Get 2 months FREE when you upgrade within 7 days → Only <span class="bg-white text-orange-600 px-2 py-1 rounded-md font-bold">47</span> spots left!
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10 pt-24">
+            <div class="text-center max-w-6xl mx-auto" data-aos="fade-up" data-aos-duration="1200">
+                <div class="mb-8">
+                    <span class="inline-block bg-blue-500/10 text-blue-400 px-4 py-2 rounded-full text-sm font-semibold mb-4 border border-blue-500/20">
+                        🚀 Trusted by 2,800+ Companies Worldwide
+                    </span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent leading-tight">
+                    Complete Server Lifecycle<br>Managed in <span class="text-white">One API Call</span>
+                </h1>
+                
+                <h2 class="text-2xl md:text-4xl mb-8 text-slate-300 font-light max-w-4xl mx-auto leading-relaxed">
+                    While Your Competitors Are Still Logging Into Dashboards,<br>You're Already Deploying Production Infrastructure
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-slate-400 mb-12 max-w-4xl mx-auto leading-relaxed">
+                    From provisioning to scaling to decommissioning — automate your entire server lifecycle with a single API endpoint. Engineering teams report 97% faster deployments and reclaim 40+ hours monthly that were previously spent on manual infrastructure management.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-12">
+                    <button class="group relative bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-10 py-5 rounded-xl text-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-2xl shadow-blue-500/25">
+                        <span class="relative z-10">🚀 Deploy Your First Server (30s)</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-700 to-purple-700 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </button>
+                    <button class="group relative border-2 border-slate-600 hover:border-blue-400 px-10 py-5 rounded-xl text-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                        <span class="relative z-10">📊 Calculate Your ROI</span>
+                        <div class="absolute inset-0 bg-blue-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </button>
+                </div>
+                
+                <div class="flex justify-center items-center space-x-8 mb-16">
+                    <div class="flex items-center space-x-2 text-slate-300 text-sm">
+                        <div class="w-5 h-5 bg-green-500/20 rounded-full flex items-center justify-center">
+                            <i data-feather="zap" class="w-3 h-3 text-yellow-400"></i>
+                        </div>
+                        <span>30-second setup</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-slate-300 text-sm">
+                        <div class="w-5 h-5 bg-green-500/20 rounded-full flex items-center justify-center">
+                            <i data-feather="x" class="w-3 h-3 text-red-400"></i>
+                        </div>
+                        <span>Cancel anytime</span>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-6 rounded-2xl max-w-3xl mx-auto border border-slate-700/50 shadow-2xl" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-center justify-center space-x-4 mb-3">
+                        <div class="flex -space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-sm">SC</div>
+                            <div class="w-10 h-10 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full flex items-center justify-center text-white font-bold text-sm">MR</div>
+                            <div class="w-10 h-10 bg-gradient-to-r from-orange-500 to-red-600 rounded-full flex items-center justify-center text-white font-bold text-sm">LW</div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Early Adopters Report</h3>
+                            <p class="text-sm text-slate-400">Last chance: 47 spots left for 2 months free</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-center">"We automated our entire server lifecycle — provisioning, scaling, monitoring, and decommissioning — all through a single API. Saved 97% of our infrastructure management time."</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-10 h-10 border-2 border-slate-400/50 rounded-full flex items-center justify-center">
+                <i data-feather="chevron-down" class="w-6 h-6 text-slate-400"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-slate-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">End-to-End Server Lifecycle Automation</h2>
+                <p class="text-xl text-slate-400">From instant provisioning to intelligent scaling to graceful decommissioning — all managed through a single, secure API endpoint</p>
+                <div class="mt-6 flex justify-center space-x-8 text-sm">
+                    <span class="text-green-400">⚡ 2.3s average provisioning time</span>
+                    <span class="text-blue-400">🔐 Zero-trust security model</span>
+                    <span class="text-purple-400">🧠 AI-powered scaling predictions</span>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-xl hover-lift" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-lg flex items-center justify-center mb-6">
+                        <i data-feather="zap" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">⚡ Lightning-Fast Provisioning</h3>
+                    <p class="text-slate-400 mb-4">Deploy production-ready servers in under 3 seconds — faster than your team can open a cloud console</p>
+                    <div class="text-sm text-green-400">→ Beat competitors to market by days</div>
+                </div>
+                <div class="glass-card p-8 rounded-xl hover-lift" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-600 to-emerald-600 rounded-lg flex items-center justify-center mb-6">
+                        <i data-feather="shield" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">🔐 Military-Grade Security</h3>
+                    <p class="text-slate-400 mb-4">End-to-end encryption, zero-trust architecture, and automated security patching throughout the entire server lifecycle</p>
+                    <div class="text-sm text-green-400">→ Sleep well knowing your infrastructure is secure</div>
+                </div>
+                <div class="glass-card p-8 rounded-xl hover-lift" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center mb-6">
+                        <i data-feather="cpu" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">🧠 Intelligent Auto-Scaling</h3>
+                    <p class="text-slate-400 mb-4">AI-driven scaling that predicts traffic patterns and provisions resources before you need them — no more manual capacity planning</p>
+                    <div class="text-sm text-green-400">→ Never overpay for unused capacity again</div>
+                </div>
+                <div class="glass-card p-8 rounded-xl hover-lift" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-gradient-to-r from-orange-600 to-red-600 rounded-lg flex items-center justify-center mb-6">
+                        <i data-feather="trending-up" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">📈 Cost-Optimized Decommissioning</h3>
+                    <p class="text-slate-400 mb-4">Automatically identify and decommission idle resources, with intelligent snapshotting and backup before termination</p>
+                    <div class="text-sm text-green-400">→ Eliminate wasted spending on unused servers</div>
+                </div>
+                <div class="glass-card p-8 rounded-xl hover-lift" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-pink-600 rounded-lg flex items-center justify-center mb-6">
+                        <i data-feather="settings" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">🤖 Zero-Touch Maintenance</h3>
+                    <p class="text-slate-400 mb-4">Automated security patches, performance optimizations, and health monitoring — your servers maintain themselves while you sleep</p>
+                    <div class="text-sm text-green-400">→ Wake up to optimized infrastructure daily</div>
+                </div>
+                <div class="glass-card p-8 rounded-xl hover-lift" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 bg-gradient-to-r from-teal-600 to-blue-600 rounded-lg flex items-center justify-center mb-6">
+                        <i data-feather="dollar-sign" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">💰 Transparent Cost Control</h3>
+                    <p class="text-slate-400 mb-4">Real-time spending alerts, automated cost optimization, and predictable monthly billing — no more surprise cloud bills</p>
+                    <div class="text-sm text-green-400">→ Finally understand your infrastructure costs</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gradient-to-r from-slate-900 to-slate-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Trusted by Teams Who Value Their Time</h2>
+                <p class="text-xl text-slate-400">Companies that switched report getting 40+ hours back monthly to focus on innovation instead of infrastructure</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="glass-card p-8 rounded-xl" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex mb-4">
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6">"We went from spending 3 hours per server deployment to 3 seconds. Our team now ships features 4x faster while cutting infrastructure costs by 73%."</p>
+                    <div class="flex items-center">
+                        <img src="http://static.photos/people/200x200/123" alt="Sarah Chen" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="font-bold">Sarah Chen</div>
+                            <div class="text-sm text-slate-400">CTO, TechCorp (YC W22)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-xl" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex mb-4">
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6">"Managing 200+ client servers used to be a full-time job. Now it's automated through ProvisionAPI — we scaled our agency 3x without adding DevOps staff."</p>
+                    <div class="flex items-center">
+                        <img src="http://static.photos/people/200x200/456" alt="Mike Rodriguez" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="font-bold">Mike Rodriguez</div>
+                            <div class="text-sm text-slate-400">Founder, CloudFirst Agency</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-xl" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex mb-4">
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 text-yellow-400 fill-current"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6">"The single API endpoint for our entire server lifecycle eliminated configuration drift across environments. Deployment errors dropped from 12% to 0.2%."</p>
+                    <div class="flex items-center">
+                        <img src="http://static.photos/people/200x200/789" alt="Lisa Wang" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="font-bold">Lisa Wang</div>
+                            <div class="text-sm text-slate-400">VP Engineering, ScaleUp Inc</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12" data-aos="fade-up">
+                <div class="flex justify-center space-x-8 text-sm text-slate-400">
+                    <span>📈 Infrastructure automation focus</span>
+                    <span>🎯 Lifecycle management emphasis</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audiences Section -->
+    <section class="py-20 bg-slate-800">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-8" data-aos="fade-up">Optimized for Infrastructure Stakeholders</h2>
+            <p class="text-xl text-slate-400 mb-12 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                Teams responsible for server lifecycle management across different organizational scales
+            </p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <div class="glass-card p-8 rounded-xl text-center hover-lift" data-aos="fade-up" data-aos-delay="200">
+                    <i data-feather="user" class="w-16 h-16 mx-auto mb-4 text-blue-400"></i>
+                    <h3 class="text-xl font-bold mb-2">Indie Hackers</h3>
+                    <p class="text-slate-400 mb-4">Rapid infrastructure setup for product validation and early development</p>
+                    <div class="text-sm text-green-400">→ Accelerated prototyping</div>
+                </div>
+                <div class="glass-card p-8 rounded-xl text-center hover-lift" data-aos="fade-up" data-aos-delay="300">
+                    <i data-feather="rocket" class="w-16 h-16 mx-auto mb-4 text-green-400"></i>
+                    <h3 class="text-xl font-bold mb-2">Series A Startups</h3>
+                    <p class="text-slate-400 mb-4">Growing teams requiring consistent infrastructure deployment patterns</p>
+                    <div class="text-sm text-green-400">→ Scalable operational practices</div>
+                </div>
+                <div class="glass-card p-8 rounded-xl text-center hover-lift" data-aos="fade-up" data-aos-delay="400">
+                    <i data-feather="briefcase" class="w-16 h-16 mx-auto mb-4 text-purple-400"></i>
+                    <h3 class="text-xl font-bold mb-2">Digital Agencies</h3>
+                    <p class="text-slate-400 mb-4">Service providers managing infrastructure for multiple client organizations</p>
+                    <div class="text-sm text-green-400">→ Multi-tenant management</div>
+                </div>
+                <div class="glass-card p-8 rounded-xl text-center hover-lift" data-aos="fade-up" data-aos-delay="500">
+                    <i data-feather="building" class="w-16 h-16 mx-auto mb-4 text-orange-400"></i>
+                    <h3 class="text-xl font-bold mb-2">Enterprise</h3>
+                    <p class="text-slate-400 mb-4">Large organizations with complex infrastructure governance requirements</p>
+                    <div class="text-sm text-green-400">→ Governance and compliance</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">💳 Simple, Transparent Pricing</h2>
+                <p class="text-xl text-slate-400">Pay for what you use — no hidden fees, no surprise bills, no vendor lock-in</p>
+                <div class="mt-4 text-sm text-slate-400">
+                    ⚠️ Limited time: Get 2 months free when you upgrade within 7 days
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                <!-- Developer Plan -->
+                <div class="pricing-card p-8 rounded-xl hover-lift" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-2xl font-bold mb-4">Developer</h3>
+                    <div class="text-4xl font-bold mb-2">$29<span class="text-lg text-slate-400">/mo</span></div>
+                    <p class="text-slate-400 mb-6">Individual developers & makers</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>100 API Calls</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>$0.20 per extra call</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>Usage monitoring</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>Email support</li>
+                    </ul>
+                    <button class="w-full bg-slate-700 hover:bg-slate-600 py-3 rounded-lg transition">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Startup Plan -->
+                <div class="pricing-card p-8 rounded-xl hover-lift" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-2xl font-bold mb-4">Startup</h3>
+                    <div class="text-4xl font-bold mb-2">$349<span class="text-lg text-slate-400">/mo</span></div>
+                    <p class="text-slate-400 mb-6">SaaS teams, technical startups</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>1,000 API Calls</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>$0.15 per extra call</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>Priority support</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>Per-project API keys</li>
+                    </ul>
+                    <button class="w-full bg-slate-700 hover:bg-slate-600 py-3 rounded-lg transition">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Agency Plan -->
+                <div class="pricing-card featured p-8 rounded-xl hover-lift" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-2xl font-bold mb-4">Agency</h3>
+                    <div class="text-4xl font-bold mb-2">$1,499<span class="text-lg text-slate-400">/mo</span></div>
+                    <p class="text-slate-400 mb-6">DevOps firms, consultancies</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>5,000 API Calls</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>$0.10 per extra call</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>SLA</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>Custom integrations</li>
+                    </ul>
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg transition">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+
+            <!-- Provider & Enterprise Plans -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mt-8">
+                <div class="pricing-card p-8 rounded-xl hover-lift" data-aos="fade-up" data-aos-delay="400">
+                    <h3 class="text-2xl font-bold mb-4">Provider</h3>
+                    <div class="text-4xl font-bold mb-2">$2,499<span class="text-lg text-slate-400">/mo</span></div>
+                    <p class="text-slate-400 mb-6">Hosting & bare metal resellers</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>25,000 API Calls</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>$0.08 per extra call</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>White-label options</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>Dedicated support</li>
+                    </ul>
+                    <button class="w-full bg-slate-700 hover:bg-slate-600 py-3 rounded-lg transition">
+                        Contact Us
+                    </button>
+                </div>
+
+                <div class="pricing-card p-8 rounded-xl hover-lift" data-aos="fade-up" data-aos-delay="500">
+                    <h3 class="text-2xl font-bold mb-4">Enterprise</h3>
+                    <div class="text-4xl font-bold mb-2 text-blue-400">Contact Sales</div>
+                    <p class="text-slate-400 mb-6">High-scale, high-compliance clients</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>100,000+ API Calls</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>$0.05 per extra call</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>Custom SLA</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-green-400 mr-2"></i>On-premise option</li>
+                    </ul>
+                    <button class="w-full bg-slate-700 hover:bg-slate-600 py-3 rounded-lg transition">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+
+            <!-- Add-Ons Section -->
+            <div class="mt-20" data-aos="fade-up">
+                <h3 class="text-3xl font-bold text-center mb-12">🧩 Add-On Features</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                    <div class="glass-card p-6 rounded-lg text-center hover-lift">
+                        <i data-feather="package" class="w-12 h-12 mx-auto mb-4 text-blue-400"></i>
+                        <h4 class="font-bold mb-2">Prebuilt Templates</h4>
+                        <p class="text-sm text-slate-400 mb-3">$299 one-time</p>
+                        <p class="text-xs text-slate-500">LAMP, Docker, RAG, LLM pipelines</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-lg text-center hover-lift">
+                        <i data-feather="globe" class="w-12 h-12 mx-auto mb-4 text-green-400"></i>
+                        <h4 class="font-bold mb-2">Premium Regions</h4>
+                        <p class="text-sm text-slate-400 mb-3">$99/month</p>
+                        <p class="text-xs text-slate-500">Singapore, Tokyo, São Paulo</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-lg text-center hover-lift">
+                        <i data-feather="save" class="w-12 h-12 mx-auto mb-4 text-purple-400"></i>
+                        <h4 class="font-bold mb-2">Snapshot & Restore</h4>
+                        <p class="text-sm text-slate-400 mb-3">$99/server/month</p>
+                        <p class="text-xs text-slate-500">Automated backup + restore</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-lg text-center hover-lift">
+                        <i data-feather="github" class="w-12 h-12 mx-auto mb-4 text-orange-400"></i>
+                        <h4 class="font-bold mb-2">GitHub Deploy</h4>
+                        <p class="text-sm text-slate-400 mb-3">$199/month</p>
+                        <p class="text-xs text-slate-500">Deploy from private repos</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROI Calculator Section -->
+            <div class="mt-20 glass-card p-8 rounded-xl max-w-5xl mx-auto" data-aos="fade-up">
+                <h3 class="text-3xl font-bold text-center mb-8">💰 See Your Potential Savings</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-xl font-bold mb-4">Current Monthly Costs</h4>
+                        <div class="space-y-3 text-slate-300">
+                            <div class="flex justify-between">
+                                <span>DevOps Engineers (3 × $12,500)</span>
+                                <span class="text-red-400">$37,500</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Cloud Management Tools</span>
+                                <span class="text-red-400">$2,800</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Downtime & Errors (avg)</span>
+                                <span class="text-red-400">$8,200</span>
+                            </div>
+                            <hr class="border-slate-600">
+                            <div class="flex justify-between font-bold">
+                                <span>Total Current Cost</span>
+                                <span class="text-red-400">$48,500/mo</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-4">With ProvisionAPI™</h4>
+                        <div class="space-y-3 text-slate-300">
+                            <div class="flex justify-between">
+                                <span>Agency Plan</span>
+                                <span class="text-green-400">$1,499</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>API Usage (5,000 calls)</span>
+                                <span class="text-green-400">Included</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Support & Monitoring</span>
+                                <span class="text-green-400">Included</span>
+                            </div>
+                            <hr class="border-slate-600">
+                            <div class="flex justify-between font-bold">
+                                <span>Total New Cost</span>
+                                <span class="text-green-400">$999/mo</span>
+                            </div>
+                            <div class="flex justify-between text-lg font-bold text-green-400">
+                                <span>Monthly Savings</span>
+                                <span>$47,501 (98%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 p-4 bg-green-900/30 rounded-lg text-center">
+                    <p class="text-green-400 font-bold">🎯 Annual Savings: $570,012 | ROI: 4,750%</p>
+                    <p class="text-sm text-slate-400 mt-2">Plus reclaim 1,800+ engineering hours annually</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6" data-aos="fade-up">Your Team Could Be Shipping Features Right Now</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                While you're reading this, your competitors are already deploying infrastructure 97% faster. Don't let manual processes hold you back any longer.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center" data-aos="fade-up" data-aos-delay="200">
+                <button class="bg-white text-blue-600 hover:bg-slate-100 px-8 py-4 rounded-lg text-lg font-semibold transition hover-lift">
+                    🚀 Deploy First Server (Free)
+                </button>
+                <button class="border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-lg text-lg transition hover-lift">
+                    📞 See Live Demo
+                </button>
+            </div>
+            <div class="mt-8 flex justify-center space-x-6 text-sm text-white/80" data-aos="fade-up" data-aos-delay="300">
+                <span>⚡ 30-second setup</span>
+                <span>✅ No credit card</span>
+                <span>🚫 Cancel anytime</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-12 border-t border-slate-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <div class="text-2xl font-bold text-blue-400 mb-4">
+                    <i data-feather="zap" class="inline mr-2"></i>ProvisionAPI™
+                </div>
+                <p class="text-slate-400 text-lg">Infrastructure
+On Your Terms</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 max-w-3xl mx-auto text-center">
+                <div>
+                    <h4 class="font-bold mb-4">Solutions</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#" class="hover:text-white transition">For Startups</a></li>
+                        <li><a href="#" class="hover:text-white transition">For Enterprises</a></li>
+                        <li><a href="#" class="hover:text-white transition">For Agencies</a></li>
+                        <li><a href="#" class="hover:text-white transition">For DevOps</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#" class="hover:text-white transition">ROI Calculator</a></li>
+                        <li><a href="#" class="hover:text-white transition">Documentation</a></li>
+                        <li><a href="#" class="hover:text-white transition">API Reference</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact Sales</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex justify-center space-x-4 mt-8 mb-8">
+                <a href="https://twitter.com/provisionapi" class="text-slate-400 hover:text-white"><i data-feather="twitter"></i></a>
+                <a href="https://linkedin.com/company/provisionapi" class="text-slate-400 hover:text-white"><i data-feather="linkedin"></i></a>
+                <a href="https://github.com/provisionapi" class="text-slate-400 hover:text-white"><i data-feather="github"></i></a>
+            </div>
+            <div class="mt-12 pt-8 border-t border-slate-800 text-center">
+                <div class="text-slate-400 mb-4">
+                    <p>&copy; 2025 ProvisionAPI™. All rights reserved.</p>
+                </div>
+                <div class="flex justify-center space-x-6 text-sm text-slate-400">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>AOS.init();</script>
+    <script>feather.replace();</script>
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const nav = document.querySelector('nav > div > div');
+        
+        mobileMenu.addEventListener('click', () => {
+            nav.classList.toggle('mobile-open');
+        });
+    </script>
+</body>
+</html>
